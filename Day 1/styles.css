@@ -123,3 +123,310 @@ body {
   align-items: center;
 }
 
+/* ==========================================================================
+   NETFLIX HERO SECTION & NAVBAR STYLES (Step 2)
+   ========================================================================== */
+
+/* 6. HERO WRAPPER & ATMOSPHERIC BACKGROUND OVERLAY */
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-bottom: 8px solid #232323;
+}
+
+/* Hero Background Image with Blur & Scale */
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('hero-bg.png');
+  background-size: cover;
+  background-position: center center;
+  transform: scale(1.02);
+  filter: brightness(0.65) contrast(1.1);
+  z-index: 1;
+}
+
+/* Dual Radial Vignette & Gradient Dark Overlay */
+.hero-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.85) 80%, rgba(0, 0, 0, 0.95) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, transparent 35%, transparent 65%, rgba(0, 0, 0, 0.95) 100%);
+  z-index: 2;
+}
+
+/* 7. NAVIGATION BAR */
+.navbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+.logo-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  transition: transform var(--transition-fast);
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+/* Right Nav Actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* Language Selector Dropdown */
+.lang-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--netflix-border-light);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.globe-icon, .caret-icon {
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+.lang-select {
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  padding-right: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.lang-select option {
+  background-color: #141414;
+  color: #ffffff;
+}
+
+/* 8. BUTTON SYSTEM */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+}
+
+.btn-primary {
+  background-color: var(--netflix-red);
+  color: var(--text-primary);
+  padding: 7px 17px;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 10px rgba(229, 9, 20, 0.4);
+}
+
+.btn-primary:hover {
+  background-color: var(--netflix-red-hover);
+  box-shadow: var(--red-glow);
+  transform: translateY(-1px);
+}
+
+.btn-hero {
+  background-color: var(--netflix-red);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  height: 56px;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.btn-hero:hover {
+  background-color: var(--netflix-red-hover);
+  box-shadow: var(--red-glow);
+  transform: scale(1.02);
+}
+
+.btn-hero .arrow {
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.btn-hero:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* 9. MAIN HERO CONTENT AREA */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 800px;
+  margin: auto;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+  color: var(--text-primary);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero-description {
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  font-weight: 400;
+  margin-bottom: var(--space-xl);
+  color: var(--text-primary);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* 10. EMAIL SIGNUP FORM & FLOATING LABEL SYSTEM */
+.email-form {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 620px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.input-group {
+  position: relative;
+  flex-grow: 1;
+  text-align: left;
+}
+
+.email-input {
+  width: 100%;
+  height: 56px;
+  padding: 22px 16px 6px 16px;
+  background-color: var(--netflix-input-bg);
+  border: 1px solid var(--netflix-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  backdrop-filter: blur(10px);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.email-input:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Modern Floating Label effect using CSS pseudo-selectors */
+.input-label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: all var(--transition-fast);
+}
+
+.email-input:focus ~ .input-label,
+.email-input:not(:placeholder-shown) ~ .input-label {
+  top: 14px;
+  transform: translateY(0);
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 11. RESPONSIVE BREAKPOINTS (MOBILE & TABLET) */
+@media (max-width: 768px) {
+  .hero-wrapper {
+    min-height: 85vh;
+  }
+
+  .navbar {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+
+  .logo {
+    height: 30px;
+  }
+
+  .email-form {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .input-group {
+    width: 100%;
+  }
+
+  .btn-hero {
+    width: 100%;
+    max-width: 250px;
+    font-size: 1.15rem;
+    height: 48px;
+    padding: 10px 20px;
+  }
+}
+
+

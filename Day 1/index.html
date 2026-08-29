@@ -7,28 +7,44 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div>
-        <header>
-        <div>
-            <img class="logo" src="netflix-logo-png_seeklogo-256429.png" alt="Netflix logo">
-        </div>
-        <div>
-            <button onclick="" id = "#">Sign in</button>
-        </div>
+    <!-- STEP 2: HERO SECTION & NAVIGATION BAR -->
+    <div class="hero-wrapper">
+        <div class="hero-background"></div>
+        <div class="hero-vignette"></div>
+
+        <!-- Navigation Bar Header -->
+        <header class="navbar container">
+            <a href="#" class="logo-link" aria-label="Netflix Homepage">
+                <img class="logo" src="netflix-logo-png_seeklogo-256429.png" alt="Netflix logo">
+            </a>
+            <div class="nav-actions">
+                <div class="lang-select-wrapper">
+                    <span class="globe-icon">&#127760;</span>
+                    <select class="lang-select" aria-label="Select Language">
+                        <option value="en" selected>English</option>
+                        <option value="es">Español</option>
+                    </select>
+                    <span class="caret-icon">&#9660;</span>
+                </div>
+                <a href="#" class="btn btn-primary">Sign In</a>
+            </div>
         </header>
-        <main>
-            <div>
-                <h2>Unlimited movies , TV<br>
-                shows, and more</h2>
-                <p>Starts at USD 2.99. Cancel anytime.</p>
-            </div>
-            <div>
-                <p>Ready to watch? Enter your email to create or restart your membership.</p>
-            </div>
-            <div>
-                <input type ="email" placeholder="Email adress"/>
-                <button>Get Started ></button>
-            </div>
+
+        <!-- Main Hero Banner Content -->
+        <main class="hero-content container">
+            <h1 class="hero-title">Unlimited movies, TV shows, and more</h1>
+            <p class="hero-subtitle">Starts at USD 2.99. Cancel anytime.</p>
+            <p class="hero-description">Ready to watch? Enter your email to create or restart your membership.</p>
+            
+            <form class="email-form" onsubmit="event.preventDefault();">
+                <div class="input-group">
+                    <input type="email" id="hero-email" required placeholder=" " class="email-input" />
+                    <label for="hero-email" class="input-label">Email address</label>
+                </div>
+                <button type="submit" class="btn btn-hero">
+                    Get Started <span class="arrow">&rsaquo;</span>
+                </button>
+            </form>
         </main>
     </div>
     <div>
