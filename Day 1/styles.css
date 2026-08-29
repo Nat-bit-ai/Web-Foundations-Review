@@ -1,0 +1,125 @@
+/* ==========================================================================
+   NETFLIX DESIGN SYSTEM & CORE FOUNDATION (Web Foundations Review - Step 1)
+   ========================================================================== */
+
+/* 1. GOOGLE FONTS IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* 2. DESIGN SYSTEM TOKENS (CSS VARIABLES)
+   Using :root to declare globally accessible styling tokens */
+:root {
+  /* Brand Colors */
+  --netflix-red: #E50914;
+  --netflix-red-hover: #F40612;
+  --netflix-black: #000000;
+  --netflix-dark-bg: #0f0f0f;
+  --netflix-card-bg: rgba(22, 22, 22, 0.7);
+  --netflix-card-bg-hover: rgba(35, 35, 35, 0.85);
+  --netflix-input-bg: rgba(15, 15, 15, 0.75);
+  --netflix-border: #333333;
+  --netflix-border-light: rgba(255, 255, 255, 0.2);
+
+  /* Text Colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --text-muted: #737373;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing System */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Shadows & Glows */
+  --red-glow: 0 0 25px rgba(229, 9, 20, 0.5);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. UNIVERSAL RESET & BOX MODEL SETUP */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 4. BASE BODY & HTML STYLES */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--netflix-black);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Text Selection Highlight */
+::selection {
+  background-color: var(--netflix-red);
+  color: var(--text-primary);
+}
+
+/* Custom Scrollbar for sleek modern aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--netflix-red);
+}
+
+/* 5. REUSABLE UTILITY LAYOUT CLASSES */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* Flexbox Helpers */
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
